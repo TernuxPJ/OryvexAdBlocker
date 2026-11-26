@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html id="uBO-popup-panel" class="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/default.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/fa-icons.css">
+<link rel="stylesheet" href="css/filtering-mode.css">
+<link rel="stylesheet" href="css/popup.css">
+<link rel="stylesheet" href="css/oryvex-brand.css">
+<link rel="stylesheet" href="css/oryvex-popup.css">
+<title data-i18n="extName"></title>
+</head>
+<body class="loading busy">
+<main>
+    <header class="ory-header">
+        <img class="ory-logo" src="img/icon_128.png" alt="">
+        <div class="ory-wordmark"><strong>ORYVEX</strong><span>AD BLOCKER</span></div>
+        <div class="ory-header-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    </header>
+    <section class="ory-site" aria-labelledby="ory-site-label">
+        <div class="ory-section-label" id="ory-site-label">CURRENT SITE</div>
+        <div class="ory-site-row"><span class="ory-site-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.3 2.4 3.5 5.4 3.5 9S14.3 18.6 12 21M12 3c-2.3 2.4-3.5 5.4-3.5 9s1.2 6.6 3.5 9"/></svg></span><div id="hostname"><span></span>&shy;<span></span></div></div>
+    </section>
+    <section class="ory-mode needData">
+        <div id="filteringModeText" class="needData"><label data-i18n="popupFilteringModeLabel"></label><br><span>_</span><span></span></div>
+        <div class="ory-mode-rule" aria-hidden="true"></div>
+        <div class="filteringModeSlider needData">
+            <div class="filteringModeButton"><div></div></div>
+            <span data-level="0" aria-label="filteringMode0Name" data-i18n-title="filteringMode0Name" tabindex="0" role="button"></span>
+            <span data-level="1" aria-label="filteringMode1Name" data-i18n-title="filteringMode1Name" tabindex="0" role="button"></span>
+            <span data-level="2" aria-label="filteringMode2Name" data-i18n-title="filteringMode2Name" tabindex="0" role="button"></span>
+            <span data-level="3" aria-label="filteringMode3Name" data-i18n-title="filteringMode3Name" tabindex="0" role="button"></span>
+        </div>
+        <div class="ory-mode-labels" aria-hidden="true"><span data-i18n="filteringMode0Name"></span><span data-i18n="filteringMode1Name"></span><span data-i18n="filteringMode2Name"></span><span data-i18n="filteringMode3Name"></span></div>
+    </section>
+    <div class="toolMenu localTools needHTTP">
+        <label data-i18n="popupLocalToolsLabel"></label>
+        <button id="gotoZapper" class="tool enabled" type="button"><span class="fa-icon">bolt</span><span data-i18n="zapperTipEnter">_</span><span class="ory-arrow" aria-hidden="true">↗</span></button>
+        <button id="gotoPicker" class="tool enabled" type="button"><span class="fa-icon">eye-slash</span><span data-i18n="pickerTipEnter">_</span><span class="ory-arrow" aria-hidden="true">↗</span></button>
+        <button id="gotoUnpicker" class="tool" type="button"><span class="fa-icon">eye-open</span><span data-i18n="unpickerTipEnter">_</span><span class="ory-arrow" aria-hidden="true">↗</span></button>
+        <button id="gotoReport" class="tool enabled" type="button"><span class="fa-icon">comment-alt</span><span data-i18n="popupTipReport">_</span><span class="ory-arrow" aria-hidden="true">↗</span></button>
+    </div>
+    <footer class="ory-footer">
+        <div class="ory-credit">Created by <strong>Muvixo</strong></div>
+        <div class="toolRibbon globalTools">
+            <button id="gotoMatchedRules" class="tool" type="button" title="Show matched rules"><span class="fa-icon">list-alt</span><span class="caption">Show matched rules</span></button>
+            <button id="gotoDashboard" class="tool enabled" type="button" data-i18n-title="popupTipDashboard"><span class="fa-icon">cogs</span><span class="caption" data-i18n="popupTipDashboard"></span></button>
+        </div>
+    </footer>
+</main>
+<aside><span class="fa-icon">spinner</span></aside>
+<script src="js/theme.js" type="module"></script>
+<script src="js/fa-icons.js" type="module"></script>
+<script src="js/i18n.js" type="module"></script>
+<script src="js/popup.js" type="module"></script>
+<script src="js/oryvex-popup-ui.js" type="module"></script>
+</body>
+</html>

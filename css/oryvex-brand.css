@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Oryvex brand layer — fonts, color tokens & shared primitives
+   Loaded before oryvex-popup.css / oryvex-dashboard.css, which consume
+   these custom properties.
+   ========================================================================== */
+
+/* ---- English / Latin: Inter + Metropolis (bundled, always available) --- */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/Inter/Inter-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/Inter/Inter-SemiBold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Metropolis";
+    src: url("../fonts/Metropolis/Metropolis-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Metropolis";
+    src: url("../fonts/Metropolis/Metropolis-SemiBold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+/* ---- Persian / Farsi: Vazirmatn --------------------------------------- */
+/* Ships as an opt-in drop: see fonts/Vazirmatn/README.md. If the files
+   below are not present the browser silently falls through to the
+   local()/system names later in the stack, so nothing breaks either way. */
+@font-face {
+    font-family: "Vazirmatn";
+    src: local("Vazirmatn"),
+         url("../fonts/Vazirmatn/Vazirmatn-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: local("Vazirmatn Medium"),
+         url("../fonts/Vazirmatn/Vazirmatn-Medium.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: local("Vazirmatn SemiBold"),
+         url("../fonts/Vazirmatn/Vazirmatn-SemiBold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+:root {
+    /* -- brand palette (unchanged — this is "the theme") -- */
+    --oryvex-navy: #070B14;
+    --oryvex-blue: #258BFF;
+    --oryvex-cyan: #3FD4FF;
+    --oryvex-white: #F5F9FF;
+
+    /* -- shared look & feel tokens used across the new UI -- */
+    --oryvex-radius-sm: 9px;
+    --oryvex-radius-md: 13px;
+    --oryvex-radius-lg: 18px;
+    --oryvex-ease: cubic-bezier(.22, 1, .36, 1);
+    --oryvex-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --oryvex-dur-fast: 140ms;
+    --oryvex-dur: 220ms;
+    --oryvex-glow-blue: 0 0 0 3px rgba(37, 139, 255, .22), 0 0 22px rgba(37, 139, 255, .35);
+    --oryvex-glow-cyan: 0 0 0 3px rgba(63, 212, 255, .22), 0 0 22px rgba(63, 212, 255, .35);
+    --oryvex-shadow-card: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 14px 36px rgba(0, 0, 0, .35);
+
+    /* -- font stacks -- */
+    --oryvex-font-latin: "Inter", "Segoe UI", Arial, sans-serif;
+    --oryvex-font-latin-display: "Metropolis", "Inter", "Segoe UI", Arial, sans-serif;
+    --oryvex-font-fa: "Vazirmatn", "IRANYekanX", "IRANSans", Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+body { font-family: var(--oryvex-font-latin); }
+h1, h2, h3 { font-family: var(--oryvex-font-latin-display); }
+
+/* Persian / RTL content automatically switches to the Persian stack.
+   i18n.js already sets dir="rtl" on <body> for fa/ar/he/ps/ur locales. */
+body[dir="rtl"],
+body[dir="rtl"] h1,
+body[dir="rtl"] h2,
+body[dir="rtl"] h3,
+:lang(fa) {
+    font-family: var(--oryvex-font-fa);
+    letter-spacing: 0;
+}
+/* Numbers and the English brand name inside RTL copy stay crisp Latin. */
+body[dir="rtl"] .ory-wordmark,
+body[dir="rtl"] #dashboard-nav .logo strong {
+    font-family: var(--oryvex-font-latin-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.oryvex-brand {
+    align-items: center;
+    background: linear-gradient(110deg, var(--oryvex-navy), #101a2e);
+    border-bottom: 1px solid var(--oryvex-blue);
+    box-sizing: border-box;
+    color: var(--oryvex-white);
+    display: flex;
+    gap: 9px;
+    min-height: 44px;
+    padding: 6px 10px;
+}
+.oryvex-brand__mark { height: 30px; object-fit: contain; width: 30px; }
+.oryvex-brand__text { display: flex; flex-direction: column; line-height: 1.12; }
+.oryvex-brand__name { font: 600 12px/1.15 var(--oryvex-font-latin-display); }
+.oryvex-brand__tag { color: var(--oryvex-cyan); font: 600 8px/1.2 var(--oryvex-font-latin); letter-spacing: .12em; }
+
+#dashboard-nav .logo {
+    align-items: center;
+    background: var(--oryvex-navy);
+    border-inline-end: 1px solid rgba(63, 212, 255, .35);
+    color: var(--oryvex-white);
+    display: flex;
+    gap: 8px;
+    padding: 5px 12px;
+    text-decoration: none;
+    transition: background var(--oryvex-dur) var(--oryvex-ease);
+}
+#dashboard-nav .logo img { height: 34px; object-fit: contain; vertical-align: middle; width: 34px; }
+#dashboard-nav .logo strong { color: var(--oryvex-white); font: 600 15px/1 var(--oryvex-font-latin-display); }
+#dashboard-nav .tabButton { transition: background var(--oryvex-dur-fast) var(--oryvex-ease), color var(--oryvex-dur-fast) var(--oryvex-ease), border-color var(--oryvex-dur-fast) var(--oryvex-ease); }
+#dashboard-nav .tabButton:hover { border-bottom-color: var(--oryvex-blue); }

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Oryvex dashboard — presentation layer refresh, same palette as the popup.
+   Upstream settings/rules panes and their JS behavior are unchanged.
+   ========================================================================== */
+:root, :root.dark, :root.light {
+    color-scheme: dark;
+    --surface-0-rgb: 4 8 16;
+    --surface-1: #070d18; --surface-2: #101f34; --surface-3: #273b56;
+    --ink-rgb: 238 245 255; --ink-0: #f5f9ff; --ink-1: #f5f9ff;
+    --ink-2: #d3e3f6; --ink-3: #a6bad1; --ink-4: #899db6;
+    --accent-surface-1: #258bff; --accent-ink-1: #ffffff;
+    --border-1: #203752; --border-2: #294664; --border-3: #355574; --border-4: #446787;
+    --link-ink: #6ac4ff; --link-hover-ink: #a4e3ff;
+    --button-surface-rgb: 20 38 60;
+    --dashboard-tab-active-ink-rgb: 96 188 255;
+    --dashboard-tab-focus-surface-rgb: 20 46 77;
+    --dashboard-highlight-surface-rgb: 20 46 77;
+    --cm-active-line: #12223a; --cm-selection-surface: #224465;
+    --cm-selection-focused-surface: #235d93;
+}
+html { background: #050a12; }
+body { background: #050a12; color: #f5f9ff; font-family: var(--oryvex-font-latin, Inter, sans-serif); }
+
+header {
+    background: #070d18;
+    box-shadow: 0 10px 35px #0005;
+    position: relative;
+}
+header::after {
+    content: "";
+    position: absolute; inset: auto 0 0 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--oryvex-blue, #258bff), var(--oryvex-cyan, #3fd4ff), transparent);
+    opacity: .6;
+}
+#dashboard-nav { border-bottom: 1px solid #1a3553; gap: 2px; align-items: stretch; }
+#dashboard-nav .logo { box-sizing: border-box; width: auto; min-width: 150px; padding: 10px 18px; background: #07111e; border-inline-end: 1px solid #1c3b5b; }
+#dashboard-nav .logo:hover { background: #0c1a2c; }
+#dashboard-nav .logo img { width: 38px; height: 38px; border-radius: 10px; transition: transform var(--oryvex-dur, 220ms) var(--oryvex-ease-spring, ease); }
+#dashboard-nav .logo:hover img { transform: scale(1.06) rotate(-3deg); }
+#dashboard-nav .logo strong { font: 600 16px/1 var(--oryvex-font-latin-display, Metropolis, Inter, sans-serif); letter-spacing: .03em; }
+#dashboard-nav .tabButton { color: #a9bfd7; font-weight: 600; border-bottom: 2px solid transparent; }
+#dashboard-nav .tabButton:hover { background: #10243a; color: #fff; border-bottom-color: #258bff; }
+body[data-pane] #dashboard-nav .tabButton:focus-visible { outline: 2px solid #6ccaff; outline-offset: -3px; }
+
+body > section { padding: 20px 26px 50px; animation: ory-fade .28s var(--oryvex-ease, ease) both; }
+@keyframes ory-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+body > section h3 { color: #f5f9ff; font: 600 18px/1.3 var(--oryvex-font-latin-display, Metropolis, Inter, sans-serif); }
+body > section p { color: #c6d6e8; }
+body > section button {
+    border-radius: var(--oryvex-radius-sm, 9px); border-color: #315577;
+    transition: border-color var(--oryvex-dur-fast, 140ms) ease, background var(--oryvex-dur-fast, 140ms) ease, transform var(--oryvex-dur-fast, 140ms) var(--oryvex-ease-spring, ease);
+}
+body > section button:hover { border-color: #61b7ff; transform: translateY(-1px); }
+body > section button:active { transform: translateY(0); }
+
+.ory-dashboard-credit { color: #9fb4ce; padding: 4px 0 12px; font-size: 13px; }
+.ory-dashboard-credit strong { color: #f0f7ff; }
+
+:root body, :root.dark body, :root.light body {
+    color-scheme: dark;
+    --surface-0-rgb: 4 8 16;
+    --surface-1: #070d18; --surface-2: #101f34; --surface-3: #273b56;
+    --ink-rgb: 238 245 255; --ink-0: #f5f9ff; --ink-1: #f5f9ff;
+    --ink-2: #d3e3f6; --ink-3: #a6bad1; --ink-4: #899db6;
+    --accent-surface-1: #258bff; --accent-ink-1: #ffffff;
+    --border-1: #203752; --border-2: #294664;
+    --link-ink: #6ac4ff; --link-hover-ink: #a4e3ff;
+    --button-surface-rgb: 20 38 60;
+    --dashboard-tab-active-ink-rgb: 96 188 255;
+    --dashboard-tab-focus-surface-rgb: 20 46 77;
+    --dashboard-highlight-surface-rgb: 20 46 77;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > section { animation: none; }
+}

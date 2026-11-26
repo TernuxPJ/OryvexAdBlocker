@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Oryvex popup — simplified UI. Same brand palette, far less visual noise:
+   one accent color, flat surfaces, a single gentle transition style, no
+   competing glows/animations. Upstream behavior is unchanged.
+   ========================================================================== */
+
+:root, :root.dark, :root.light {
+    color-scheme: dark;
+    --surface-0-rgb: 4 8 16;
+    --surface-1: #0a1120;
+    --surface-2: #121d30;
+    --surface-3: #233450;
+    --ink-rgb: 238 245 255;
+    --ink-0: #f5f9ff;
+    --ink-1: #f5f9ff;
+    --ink-2: #c9d6e8;
+    --ink-3: #94a7c0;
+    --ink-4: #78889f;
+    --accent-surface-1: #258bff;
+    --accent-ink-1: #ffffff;
+    --border-1: #1d2d44;
+    --border-2: #27354c;
+    --link-ink: #62b6ff;
+    --link-hover-ink: #9ad7ff;
+    --button-surface-rgb: 18 29 48;
+    --dashboard-tab-active-ink-rgb: 96 188 255;
+    --dashboard-tab-focus-surface-rgb: 20 46 77;
+    --dashboard-highlight-surface-rgb: 20 46 77;
+    --popup-toolbar-surface: #0d1526;
+    --popup-toolbar-surface-hover: #15223a;
+}
+:root { --filtering-mode-button-size: 68px; --filtering-mode-slider-width: calc(4 * var(--filtering-mode-button-size) + 3px); }
+:root, :root.desktop { background: #080d16; }
+
+:root body, :root.mobile body {
+    width: 352px; min-width: 352px; max-width: 352px; margin: 0;
+    color: #f4f8ff; background: #080d16; font-family: var(--oryvex-font-latin, Inter, sans-serif);
+}
+
+main {
+    display: flex; flex-direction: column; width: 100%; max-width: none; box-sizing: border-box;
+    animation: ory-fade-in .18s ease-out both;
+}
+@keyframes ory-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------------------------------------------------------- header */
+.ory-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 20px;
+    background: var(--oryvex-navy, #070b14);
+    border-bottom: 1px solid #16233a;
+}
+.ory-logo { width: 38px; height: 38px; flex: none; border-radius: 10px; }
+.ory-wordmark { display: flex; flex-direction: column; gap: 1px; }
+.ory-wordmark strong { font: 600 16px/1.1 var(--oryvex-font-latin-display, Metropolis, Inter, sans-serif); letter-spacing: .03em; color: #f5f9ff; }
+.ory-wordmark span { font: 500 9px/1.2 var(--oryvex-font-latin, Inter, sans-serif); letter-spacing: .16em; color: #5a9cde; }
+.ory-header-mark { display: none; } /* removed — simpler header */
+
+/* ------------------------------------------------------------- site card */
+.ory-site { padding: 16px 20px 0; }
+.ory-section-label { color: #7f93ac; font-size: 10px; font-weight: 600; letter-spacing: .1em; }
+.ory-site-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ory-site-icon {
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; background: #121d30; color: #5bb0ff; fill: #5bb0ff; flex: none;
+}
+.ory-site-icon .fa-icon { font-size: 14px; }
+#hostname {
+    display: block; background: transparent; min-height: 0; padding: 0; text-align: start;
+    color: #f5f9ff; font-size: 14px; font-weight: 600; line-height: 1.3;
+    overflow-wrap: anywhere; word-break: break-word;
+}
+
+/* ------------------------------------------------------------- mode card */
+.ory-mode {
+    margin: 16px 20px 0; padding: 16px 18px;
+    border: 1px solid #1d2d44; border-radius: 14px;
+    background: #0d1626;
+}
+#filteringModeText { margin: 0; text-align: start; color: #94a7c0; text-transform: none; line-height: 1.3; }
+#filteringModeText label { color: #8ea0b8; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+#filteringModeText > span:first-of-type {
+    color: #f5f9ff; display: inline-block; margin-top: 4px;
+    font: 600 18px/1.2 var(--oryvex-font-latin-display, Metropolis, Inter, sans-serif);
+    text-transform: capitalize;
+}
+#filteringModeText > span:nth-of-type(2) { color: #5ebeff; font-size: 12px; text-transform: capitalize; }
+.ory-mode-rule { display: none; } /* removed — redundant decoration */
+
+.ory-mode .filteringModeSlider { margin: 16px auto 0; height: 22px; }
+.ory-mode .filteringModeSlider span[data-level] { height: 6px; cursor: pointer; }
+.ory-mode .filteringModeSlider span[data-level]:first-of-type { border-radius: 4px 0 0 4px; }
+.ory-mode .filteringModeSlider span[data-level]:last-of-type { border-radius: 0 4px 4px 0; }
+.ory-mode .filteringModeButton {
+    height: 22px; background: transparent; border-radius: 8px; cursor: grab;
+    display: flex; justify-content: center; align-items: center;
+    transition: left 180ms ease, right 180ms ease;
+}
+.ory-mode .filteringModeButton > div {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 3px solid #0d1626; background: #258bff;
+    transition: background-color 150ms ease;
+}
+.ory-mode .filteringModeSlider[data-level="0"] .filteringModeButton > div { background: #5a6c85; }
+.ory-mode .filteringModeSlider[data-level="3"] .filteringModeButton > div { background: #3fd4ff; }
+.ory-mode-labels {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 6px auto 0;
+    width: var(--filtering-mode-slider-width); color: #7f93ac; text-align: center; font-size: 10px; line-height: 1.25;
+}
+.ory-mode-labels span { overflow-wrap: anywhere; }
+
+/* --------------------------------------------------------------- toolbox */
+.toolMenu { border: 0; margin: 16px 20px 0; padding: 0; gap: 4px; }
+.toolMenu > label { color: #7f93ac; font-size: 10px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; margin: 0 2px 6px; text-transform: uppercase; }
+.toolMenu > .tool {
+    appearance: none; -webkit-appearance: none; width: 100%; min-height: 42px;
+    padding: 7px 10px; border: 0; border-radius: 10px;
+    color: #e6eefb; fill: #6fb2ff; background: transparent;
+    text-align: start; justify-content: flex-start;
+    font: 500 12.5px/1.25 var(--oryvex-font-latin, Inter, sans-serif);
+    transition: background-color 120ms ease;
+}
+.toolMenu > .tool .fa-icon {
+    display: inline-flex; justify-content: center; align-items: center;
+    min-width: 28px; width: 28px; height: 28px; margin-inline-end: 8px;
+    border-radius: 8px; font-size: 13px; background: #121d30;
+}
+.toolMenu > .tool [data-i18n] { flex-grow: 1; }
+.toolMenu > .tool .ory-arrow { margin-inline-start: 8px; font-size: 14px; color: #5f7391; }
+:root.desktop .toolMenu > .tool:hover,
+.toolMenu > .tool:focus-visible { background: #121d30; color: #fff; }
+.toolMenu > .tool:not(.enabled) { display: none; }
+body[dir="rtl"] .ory-arrow { display: inline-block; transform: scaleX(-1); }
+
+/* ---------------------------------------------------------------- footer */
+.ory-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; margin-top: 8px; border-top: 1px solid #16233a; }
+.ory-credit { color: #7f93ac; font: 400 11px/1.3 var(--oryvex-font-latin, Inter, sans-serif); }
+.ory-credit strong { color: #c9d6e8; font-weight: 600; }
+.toolRibbon { background: transparent; gap: 4px; justify-content: flex-end; }
+.toolRibbon .tool {
+    flex-direction: row; align-items: center; justify-content: center;
+    min-width: 32px; min-height: 32px; margin: 0; padding: 6px;
+    border: 0; border-radius: 8px;
+    background: transparent; color: #6fb2ff; fill: #6fb2ff;
+    transition: background-color 120ms ease;
+}
+.toolRibbon .tool.enabled { visibility: visible; }
+.toolRibbon .tool .fa-icon { font-size: 15px; }
+.toolRibbon .tool .caption { display: none; }
+:root.desktop .toolRibbon .tool:hover,
+.toolRibbon .tool:focus-visible { background: #121d30; color: #fff; fill: #fff; }
+
+:root :focus-visible { outline: 2px solid #6ccaff; outline-offset: 2px; }
+aside { background: #080d16; }
+aside .fa-icon { fill: #5bb0ff; }
+
+/* Keep the popup palette independent of the browser's light/dark preference. */
+:root body, :root.dark body, :root.light body {
+    color-scheme: dark;
+    --surface-0-rgb: 4 8 16;
+    --surface-1: #0a1120;
+    --surface-2: #121d30;
+    --surface-3: #233450;
+    --ink-rgb: 238 245 255;
+    --ink-1: #f5f9ff;
+    --ink-2: #c9d6e8;
+    --ink-3: #94a7c0;
+    --ink-4: #78889f;
+    --accent-surface-1: #258bff;
+    --filtering-mode-slider-background: #233450;
+}
+body.nodata .ory-mode { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    main { animation: none; }
+}
