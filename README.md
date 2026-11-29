@@ -1,34 +1,34 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TernuxPJ/TernuxPJ/main/banner.png" alt="Oryvex Ad Blocker" width="240" />
+  <img src="img/icon_512.png" alt="Oryvex Ad Blocker" width="128" />
 </p>
 
 <h1 align="center">Oryvex Ad Blocker</h1>
 
 <p align="center">
-  A lightweight browser extension and offline desktop ad-filtering suite styled in the VexoStream v25 dark design system.
+  A fast, lightweight Manifest V3 browser extension for blocking intrusive ads, trackers, and malicious domains—styled in the VexoStream v25 dark design system.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Design-VexoStream%20v25-378eff?style=for-the-badge&labelColor=0b0d13" alt="Design" /> <img src="https://img.shields.io/badge/Protection-Extension%20+%20Desktop-51c672?style=for-the-badge&labelColor=0b0d13" alt="Protection" /> <img src="https://img.shields.io/badge/License-GPLv3-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
+  <img src="https://img.shields.io/badge/Design-VexoStream%20v25-378eff?style=for-the-badge&labelColor=0b0d13" alt="Design" /> <img src="https://img.shields.io/badge/Platform-Browser%20Extension%20MV3-51c672?style=for-the-badge&labelColor=0b0d13" alt="Platform" /> <img src="https://img.shields.io/badge/License-GPLv3-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
 </p>
 
 ## Overview
 
-Oryvex Ad Blocker protects your browsing across both web browsers and the Windows desktop by blocking intrusive advertisements, analytics trackers, and malicious domains completely locally.
+Oryvex Ad Blocker is a clean, privacy-first Manifest V3 browser extension built for Chrome and Chromium browsers. It intercepts banner ads, pop-ups, analytics trackers, and known malicious domains directly inside the browser with near-zero memory overhead.
 
-Its unified VexoStream v25 dark interface pairs deep obsidian surfaces (#04060a / #0b0d13 / #12151c) with signal blue controls (#378eff) and crisp status indicators so you can toggle protection and inspect blocked requests at a glance.
+Crafted in the VexoStream v25 dark aesthetic (#04060a / #0b0d13 / #12151c with #378eff signal blue accents), the popup and options interface give you instant one-click shield toggles, live blocked-request counters, and per-site allowlist controls.
 
 ## Core Features
 
-- **Manifest V3 Browser Extension:** Fast declarative rule filtering inside Chrome and Chromium browsers with minimal memory impact.
-- **Offline Desktop Ad Filter:** Standalone Python desktop application offering local DNS sinkhole and HTTP/HTTPS proxy filtering.
-- **VexoStream v25 Dark Interface:** Polished dark surfaces, smooth color transitions, and high-contrast live shield metrics across both extension and desktop UIs.
-- **Zero Telemetry:** All blocklists and filtering decisions run 100% locally on your machine.
+- **Manifest V3 Declarative Filtering:** Native browser-level network rule blocking that keeps pages fast without slowing down tab startup.
+- **VexoStream v25 Dark Popup & Options:** High-contrast obsidian surfaces, smooth color transitions, and clean shield status indicators.
+- **Per-Site Control & Live Stats:** Pause or resume blocking per domain and view real-time blocked ad and tracker counts.
+- **100% Local & Zero Telemetry:** Every filter rule runs locally in your browser with zero external tracking or cloud logging.
 
 ## Design & Architecture
 
-- Shared VexoStream v25 design tokens across browser extension HTML/CSS and desktop Tkinter views.
-- Offline-first architecture with zero external tracking or cloud dependencies.
+- Pure Manifest V3 browser extension architecture using lightweight static HTML, CSS, and JavaScript.
+- Offline-first VexoStream v25 UI tokens with zero external font or icon CDNs.
 
 ## License & Maintainer
 
