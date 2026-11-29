@@ -1,11 +1,19 @@
-# Oryvex Ad Blocker for Chrome
+<h1 align="center">Oryvex Ad Blocker</h1>
 
-1. Extract `Oryvex-Ad-Blocker-1.0.0-Chrome.zip` to a folder.
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Choose **Load unpacked**.
-5. Select the extracted folder that directly contains `manifest.json`. Do not select a subfolder such as `web_accessible_resources`.
+<p align="center">
+  A lightweight browser extension and offline desktop ad-filtering suite designed to block ads, trackers, and malicious domains with minimal resource usage.
+</p>
 
-Keep the extracted folder on your computer. Chrome loads the extension from that folder. Requires Chrome 122 or later.
+## About Oryvex Ad Blocker
 
-Oryvex Ad Blocker has a redesigned black-and-blue interface and is created by Muvixo. It uses the rule-based filtering engine from the official uBlock Origin Lite Chromium release. Upstream notices and licenses are retained.
+Oryvex Ad Blocker combines a Manifest V3 browser extension with an offline Python desktop filter offering DNS sinkhole and local HTTP/HTTPS proxy protection. Styled in the VexoStream v25 dark design system, it gives you instant visibility and one-click control over blocked requests.
+
+## Highlights
+
+- **Dual Protection:** Works both as a fast browser extension and as an offline system-wide desktop ad filter.
+- **VexoStream v25 Dark UI:** Clean obsidian surfaces, high-contrast status indicators, and crisp typography.
+- **Privacy First:** Runs 100% locally with zero telemetry or cloud logging.
+
+## Maintainer
+
+Created and maintained by **Muvixo** (`@TernuxPJ`) under GPLv3.

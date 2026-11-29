@@ -1,0 +1,55 @@
+/* OryvexAdBlocker · VexoStream v25 Night-Screening Room Theme */
+:root {
+  --bg: #04060a;
+  --panel: #0b0d13;
+  --well: #12151c;
+  --well-2: #1c1f27;
+  --line: #20232a;
+  --line-2: #2c313c;
+  --text: #f4f5f8;
+  --text-2: #abaeb6;
+  --text-3: #777a83;
+  --blue: #378eff;
+  --blue-hover: #4ca1ff;
+  --link: #60b0ff;
+  --green: #51c672;
+  --amber: #f5ae39;
+  --red: #f85452;
+}
+
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: "Geist", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card, .panel, .box, .section, header, nav, footer {
+  background-color: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+input, select, textarea {
+  background-color: var(--well) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--text) !important;
+  border-radius: 10px;
+}
+
+button, .btn, .btn-primary {
+  border-radius: 10px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.btn-primary, button.primary {
+  background-color: var(--blue) !important;
+  color: #ffffff !important;
+  border-color: var(--blue) !important;
+}
+.btn-primary:hover, button.primary:hover {
+  background-color: var(--blue-hover) !important;
+}
+
+a { color: var(--link); }
+a:hover { color: var(--blue-hover); }
