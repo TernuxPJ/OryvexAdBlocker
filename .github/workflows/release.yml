@@ -1,71 +1,120 @@
-name: Tag & Release Extension
+name: Auto Version & Release Extension
 
-# Automatically tags and releases the extension whenever the version in
-# manifest.json changes on the default branch. Can also be run manually.
 on:
   push:
-    branches: [main, master]
-    paths:
-      - 'manifest.json'
-  workflow_dispatch: {}
+    branches: ["main"]
+    paths-ignore:
+      - "README.md"
+      - "*.md"
+      - "LICENSE"
+      - "assets/logo.svg"
+      - ".gitignore"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: "release-oryvex-adblocker"
+  cancel-in-progress: false
+
 jobs:
-  tag-and-release:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository with full tag history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Read version from manifest.json
-        id: version
+      - name: Compute next available SemVer version
+        id: ver
+        shell: bash
         run: |
-          VERSION=$(jq -r '.version' manifest.json)
-          if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
-            echo "Could not read version from manifest.json" >&2
-            exit 1
+          git fetch --tags --force
+          python3 - << 'PYEOF'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          manifest_file = Path("manifest.json")
+          data = json.loads(manifest_file.read_text(encoding="utf-8"))
+          base_ver = str(data.get("version", "1.1.0")).strip()
+
+          def parse_ver(s):
+              m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)", s.strip())
+              return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (1, 1, 0)
+
+          # Collect all existing git tags
+          tags_out = subprocess.check_output(["git", "tag", "-l"], text=True).splitlines()
+          existing_tags = set(t.strip() for t in tags_out if t.strip())
+          existing_nums = {parse_ver(t) for t in existing_tags if re.match(r"^v?\d+\.\d+\.\d+$", t)}
+
+          cur = parse_ver(base_ver)
+          if existing_nums:
+              cur = max(cur, max(existing_nums))
+
+          # If current version tag/release already exists, keep bumping patch until free
+          while f"v{cur[0]}.{cur[1]}.{cur[2]}" in existing_tags or f"{cur[0]}.{cur[1]}.{cur[2]}" in existing_tags:
+              cur = (cur[0], cur[1], cur[2] + 1)
+
+          next_ver = f"{cur[0]}.{cur[1]}.{cur[2]}"
+          next_tag = f"v{next_ver}"
+
+          # Update manifest.json with the new version
+          data["version"] = next_ver
+          manifest_file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+          # Sync package.json version if present at repo root
+          pkg_file = Path("package.json")
+          if pkg_file.exists():
+              try:
+                  pkg = json.loads(pkg_file.read_text(encoding="utf-8"))
+                  pkg["version"] = next_ver
+                  pkg_file.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+              except Exception:
+                  pass
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"version={next_ver}\n")
+              fh.write(f"tag={next_tag}\n")
+          print(f"[AUTO-VERSION] Base={base_ver} -> Next release={next_tag}")
+          PYEOF
+
+      - name: Package Chrome MV3 extension ZIP
+        env:
+          NEXT_VER: ${{ steps.ver.outputs.version }}
+        run: |
+          zip -r "../OryvexAdBlocker-v${NEXT_VER}.zip" . -x ".git/*" ".github/*" "*.md" "LICENSE" "node_modules/*"
+          if [ -f "../OryvexAdBlocker-v${NEXT_VER}.zip" ]; then
+            mv "../OryvexAdBlocker-v${NEXT_VER}.zip" "./OryvexAdBlocker-v${NEXT_VER}.zip"
           fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          cp "./OryvexAdBlocker-v${NEXT_VER}.zip" "./OryvexAdBlocker-extension.zip"
+          ls -lh "./OryvexAdBlocker-v${NEXT_VER}.zip"
 
-      - name: Check if tag already exists
-        id: check_tag
+      - name: Commit bumped manifest version & push tag
+        env:
+          NEXT_VER: ${{ steps.ver.outputs.version }}
+          NEXT_TAG: ${{ steps.ver.outputs.tag }}
         run: |
-          if git rev-parse "${{ steps.version.outputs.tag }}" >/dev/null 2>&1 || \
-             git ls-remote --tags origin | grep -q "refs/tags/${{ steps.version.outputs.tag }}$"; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+          git config user.name "Muvixo"
+          git config user.email "hyeaerserver@gmail.com"
+          git add -A "manifest.json"
+          if [ -f "package.json" ]; then git add "package.json"; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Bump extension version to ${NEXT_TAG} [skip ci]"
+            git push origin HEAD:main
           fi
-
-      - name: Create and push tag
-        if: steps.check_tag.outputs.exists == 'false'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -a "${{ steps.version.outputs.tag }}" -m "Release ${{ steps.version.outputs.tag }}"
-          git push origin "${{ steps.version.outputs.tag }}"
-
-      - name: Package extension zip
-        if: steps.check_tag.outputs.exists == 'false'
-        run: |
-          OUT="Oryvex-Ad-Blocker-${{ steps.version.outputs.version }}-Chrome.zip"
-          zip -r "$OUT" . \
-            -x ".git/*" \
-            -x ".github/*" \
-            -x "*.zip" \
-            -x "node_modules/*"
-          echo "zip_path=$OUT" >> "$GITHUB_ENV"
+          git tag -a "${NEXT_TAG}" -m "OryvexAdBlocker ${NEXT_TAG}"
+          git push origin "${NEXT_TAG}"
 
       - name: Create GitHub Release
-        if: steps.check_tag.outputs.exists == 'false'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: ${{ steps.version.outputs.tag }}
-          generate_release_notes: true
-          files: ${{ env.zip_path }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT_TAG: ${{ steps.ver.outputs.tag }}
+          NEXT_VER: ${{ steps.ver.outputs.version }}
+        run: |
+          gh release create "${NEXT_TAG}" \
+            "./OryvexAdBlocker-v${NEXT_VER}.zip" \
+            "./OryvexAdBlocker-extension.zip" \
+            --title "OryvexAdBlocker ${NEXT_TAG}" \
+            --generate-notes
