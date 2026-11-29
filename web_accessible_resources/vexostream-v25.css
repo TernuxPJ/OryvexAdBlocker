@@ -1,4 +1,4 @@
-/* OryvexAdBlocker · VexoStream v25 Night-Screening Room Theme */
+/* OryvexAdBlocker · Full VexoStream v25 Night-Screening Room UI */
 :root {
   --bg: #04060a;
   --panel: #0b0d13;
@@ -15,41 +15,87 @@
   --green: #51c672;
   --amber: #f5ae39;
   --red: #f85452;
+  --radius: 14px;
+  --radius-lg: 18px;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body {
   background-color: var(--bg) !important;
   color: var(--text) !important;
   font-family: "Geist", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   -webkit-font-smoothing: antialiased;
+  margin: 0;
 }
 
-.card, .panel, .box, .section, header, nav, footer {
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(620px 320px at 50% -80px, rgba(55, 142, 255, 0.14), transparent 72%);
+}
+
+header, nav, footer, .header, .card, .panel, .box, .section, .stat-card, .container-card {
   background-color: var(--panel) !important;
-  border-color: var(--line) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
   color: var(--text) !important;
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.card:hover, .stat-card:hover {
+  border-color: rgba(55, 142, 255, 0.42) !important;
+  background-color: #0e1119 !important;
 }
 
 input, select, textarea {
   background-color: var(--well) !important;
   border: 1px solid var(--line-2) !important;
   color: var(--text) !important;
-  border-radius: 10px;
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
-
-button, .btn, .btn-primary {
-  border-radius: 10px;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
-}
-
-.btn-primary, button.primary {
-  background-color: var(--blue) !important;
-  color: #ffffff !important;
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
   border-color: var(--blue) !important;
 }
-.btn-primary:hover, button.primary:hover {
-  background-color: var(--blue-hover) !important;
+
+button, .btn {
+  background-color: var(--well) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+button:hover, .btn:hover {
+  border-color: rgba(55, 142, 255, 0.45) !important;
+  color: var(--link) !important;
 }
 
-a { color: var(--link); }
-a:hover { color: var(--blue-hover); }
+.btn-primary, button.primary, button[type="submit"], .toggle-active, .active {
+  background-color: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #ffffff !important;
+}
+.btn-primary:hover, button.primary:hover, button[type="submit"]:hover {
+  background-color: var(--blue-hover) !important;
+  color: #ffffff !important;
+}
+
+.status-on, .badge-green, .enabled { color: var(--green) !important; }
+.status-off, .badge-red, .blocked, .danger { color: var(--red) !important; }
+.muted, .subtitle, small { color: var(--text-2) !important; }
+a { color: var(--link) !important; text-decoration: none; }
+a:hover { color: var(--blue-hover) !important; }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
